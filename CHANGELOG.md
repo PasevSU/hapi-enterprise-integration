@@ -4,6 +4,22 @@
 (`custom_components/hapi_enterprise`). Версията има един източник на истина —
 `hapi_enterprise/config.yaml`; `manifest.json` трябва да носи същата стойност.
 
+## 0.69.246
+
+- **Версията се вижда в Home Assistant.** 0.69.246 е записана навсякъде, откъдето се чете:
+  `hapi_enterprise/config.yaml` (add-on), `custom_components/hapi_enterprise/manifest.json`
+  (интеграция), `hapi_enterprise/ui/data.js` (`window.HAPI_VERSION`), баджовете в
+  `README.md`/`BG.md`/`DE.md`/`hapi_enterprise/README.md`, както и `package.json` и
+  `package-lock.json`.
+- **Строежът на изданието работи и от мрежов/UNC път.** `git ls-files --others --ignored`
+  отказваше с `detected dubious ownership in repository at '<път>'` и строежът спираше без
+  причина в кода. Сега git се пита повторно с `-c safe.directory=<този път>` — глобалната
+  git конфигурация не се пипа, а всяка друга грешка на git остава fail-closed.
+- **Вдигането на версията покрива и npm метаданните.** `scripts/build-release.cjs --version`
+  сменяше само `config.yaml`, `manifest.json`, баджовете и `ui/data.js`; `package.json` и
+  `package-lock.json` изоставаха (при 0.69.245 останаха на старата стойност). Сега се
+  сменят заедно с останалите, но само версията на проекта — не и на зависимостите.
+
 ## 0.69.245
 
 - **Порталът е публичен по подразбиране.** Заявка за създаване без поле `visibility` вече
